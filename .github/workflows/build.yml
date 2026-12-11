@@ -1,0 +1,34 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Kotlin Toolchain - build and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      # The `kotlin` wrapper downloads the Kotlin Toolchain and provisions its
+      # own JDK, so there is no setup-java step. Caching keeps that fast.
+      - name: Cache the Kotlin Toolchain and provisioned JDK
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/JetBrains/Kotlin
+          key: kotlin-toolchain-${{ runner.os }}-${{ hashFiles('kotlin') }}
+          restore-keys: |
+            kotlin-toolchain-${{ runner.os }}-
+
+      - name: Compile the project
+        run: ./kotlin build
+
+      - name: Run the test suite
+        run: ./kotlin test

@@ -1,0 +1,14 @@
+# Normalise line endings on checkout so the project behaves the same on every OS.
+* text=auto eol=lf
+
+# The Kotlin wrapper must keep LF line endings, otherwise the shell script
+# stops working on Linux and macOS. The batch script needs CRLF on Windows.
+kotlin   text eol=lf
+*.bat    text eol=crlf
+
+*.kt     text
+*.kts    text
+*.yaml   text
+*.yml    text
+*.md     text
+*.json   text
