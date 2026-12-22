@@ -7,6 +7,10 @@ printed, so you can follow the arithmetic instead of trusting a black box.
 > **Educational use only.** This is textbook RSA with no padding. It exists to show
 > *why* real RSA needs OAEP padding and 2048-bit keys. Never protect real data with it.
 
+## Video walkthrough
+
+Watch the 6-bit RSA attack explainer video: [rsa-6bit-attack.mp4](rsa-attack-video/rsa-6bit-attack.mp4)
+
 ## Quick start
 
 You need nothing preinstalled — no JDK, no build tool. The `kotlin` wrapper script
