@@ -19,3 +19,22 @@ out/
 *.log
 *.hprof
 
+# AI agent skills and local tool state
+.agents/
+.claude/
+.skills/
+.ollamassist/
+skills-lock.json
+
+# HyperFrames & Node.js
+.hyperframes/
+**/.hyperframes/
+node_modules/
+**/node_modules/
+dist/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+

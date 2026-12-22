@@ -1,0 +1,176 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"repo_name","type":"string","label":"Repository","default":"rsatest"},
+    {"id":"prime_p","type":"string","label":"Prime p","default":"61"},
+    {"id":"prime_q","type":"string","label":"Prime q","default":"53"},
+    {"id":"modulus_n","type":"string","label":"Modulus n","default":"3233"},
+    {"id":"exponent_e","type":"string","label":"Exponent e","default":"17"},
+    {"id":"exponent_d","type":"string","label":"Exponent d","default":"413"},
+    {"id":"plaintext_m","type":"string","label":"Plaintext m","default":"65"},
+    {"id":"ciphertext_c","type":"string","label":"Ciphertext c","default":"2790"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #080c14;
+        --bg-elevated: #0f1623;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --dim: #475569;
+        --line: rgba(148, 163, 184, 0.16);
+        --cyan: #38bdf8;
+        --cyan-soft: rgba(56, 189, 248, 0.12);
+        --emerald: #34d399;
+        --emerald-soft: rgba(52, 211, 153, 0.14);
+        --amber: #f59e0b;
+        --amber-soft: rgba(245, 158, 11, 0.16);
+        --coral: #fb7185;
+        --coral-soft: rgba(251, 113, 133, 0.16);
+        --font-sans: "Inter", sans-serif;
+        --font-mono: "JetBrains Mono", monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: var(--bg);
+      }
+
+      /* Persistent subtle backdrop layer (untimed full-bleed) */
+      #studio-backdrop {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background:
+          radial-gradient(circle at 18% 22%, rgba(56, 189, 248, 0.08), transparent 46%),
+          radial-gradient(circle at 82% 78%, rgba(251, 113, 133, 0.07), transparent 48%),
+          linear-gradient(180deg, #080c14 0%, #0a101b 100%);
+      }
+
+      #studio-grid {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        opacity: 0.28;
+        background-image:
+          linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+        background-size: 64px 64px;
+        mask-image: radial-gradient(ellipse at center, black 40%, transparent 92%);
+        -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 92%);
+      }
+
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="29"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div id="studio-backdrop" data-layout-ignore></div>
+      <div id="studio-grid" data-layout-ignore></div>
+
+      <div
+        id="title"
+        class="clip scene-host"
+        data-composition-id="title"
+        data-composition-src="compositions/title.html"
+        data-start="0"
+        data-duration="3.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="encrypt"
+        class="clip scene-host"
+        data-composition-id="encrypt"
+        data-composition-src="compositions/encrypt.html"
+        data-start="3.5"
+        data-duration="6"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="attack"
+        class="clip scene-host"
+        data-composition-id="attack"
+        data-composition-src="compositions/attack.html"
+        data-start="9.5"
+        data-duration="8.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="recover"
+        class="clip scene-host"
+        data-composition-id="recover"
+        data-composition-src="compositions/recover.html"
+        data-start="18"
+        data-duration="6"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+
+      <div
+        id="outro"
+        class="clip scene-host"
+        data-composition-id="outro"
+        data-composition-src="compositions/outro.html"
+        data-start="24"
+        data-duration="5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+      ></div>
+    </div>
+
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

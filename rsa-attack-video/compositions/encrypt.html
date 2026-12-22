@@ -1,0 +1,269 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      padding: 84px 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Inter", sans-serif;
+    }
+
+    .scene-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding-bottom: 22px;
+      opacity: 0;
+    }
+
+    .scene-step {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .step-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .scene-title {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f1f5f9;
+    }
+
+    .scene-source {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      color: #94a3b8;
+    }
+
+    #enc-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 48px;
+    }
+
+    #enc-keys-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .key-panel {
+      padding: 32px 38px;
+      border-radius: 20px;
+      background: rgba(15, 22, 35, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      opacity: 0;
+    }
+
+    .key-panel.public {
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 0 60px rgba(56, 189, 248, 0.08);
+    }
+
+    .key-panel.private {
+      border-color: rgba(52, 211, 153, 0.4);
+      box-shadow: 0 0 60px rgba(52, 211, 153, 0.07);
+    }
+
+    .key-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .key-panel.public .key-label {
+      color: #38bdf8;
+    }
+
+    .key-panel.private .key-label {
+      color: #34d399;
+    }
+
+    .key-tuple {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 46px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 12px;
+    }
+
+    .key-detail {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+
+    #enc-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1.35fr auto 1fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .flow-node {
+      padding: 32px 28px;
+      border-radius: 20px;
+      background: rgba(15, 22, 35, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      text-align: center;
+      opacity: 0;
+    }
+
+    .flow-node.formula {
+      border-color: rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .flow-node.cipher {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .flow-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .flow-value {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 52px;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.1;
+    }
+
+    .flow-node.formula .flow-value {
+      font-size: 34px;
+      color: #38bdf8;
+    }
+
+    .flow-node.cipher .flow-value {
+      color: #f59e0b;
+    }
+
+    .flow-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+
+    .flow-arrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 38px;
+      font-weight: 700;
+      color: #94a3b8;
+      opacity: 0;
+    }
+
+    #enc-footer {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      color: #94a3b8;
+      text-align: center;
+      opacity: 0;
+    }
+
+    #enc-footer span {
+      color: #fb7185;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="encrypt" data-width="1920" data-height="1080">
+    <div id="enc-stage" class="clip" data-start="0" data-duration="6" data-track-index="0" style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;">
+      <div id="enc-header" class="scene-header">
+        <div class="scene-step">
+          <div class="step-badge">STEP 01</div>
+          <div class="scene-title">Textbook RSA Encryption</div>
+        </div>
+        <div class="scene-source">src/Rsa.kt · runTextbookExample()</div>
+      </div>
+
+      <div id="enc-body">
+        <div id="enc-keys-row">
+          <div id="enc-pub-card" class="key-panel public">
+            <div class="key-label">Public Key · Visible to Attacker</div>
+            <div class="key-tuple">(n, e) = (3233, 17)</div>
+            <div class="key-detail">n = p × q = 61 × 53 (12 bits) · gcd(17, 780) = 1</div>
+          </div>
+          <div id="enc-priv-card" class="key-panel private">
+            <div class="key-label">Private Key · Kept Secret</div>
+            <div class="key-tuple">(n, d) = (3233, 413)</div>
+            <div class="key-detail">λ(n) = lcm(60, 52) = 780 · d = 17⁻¹ mod 780</div>
+          </div>
+        </div>
+
+        <div id="enc-flow">
+          <div id="enc-msg" class="flow-node">
+            <div class="flow-kicker">Plaintext m</div>
+            <div class="flow-value">65</div>
+            <div class="flow-sub">ASCII 'A'</div>
+          </div>
+          <div id="enc-arr1" class="flow-arrow">→</div>
+          <div id="enc-calc" class="flow-node formula">
+            <div class="flow-kicker">Rsa.encrypt(m, publicKey)</div>
+            <div class="flow-value">65¹⁷ mod 3233</div>
+            <div class="flow-sub">no padding · textbook RSA</div>
+          </div>
+          <div id="enc-arr2" class="flow-arrow">→</div>
+          <div id="enc-cipher" class="flow-node cipher">
+            <div class="flow-kicker">Ciphertext c</div>
+            <div class="flow-value">2790</div>
+            <div class="flow-sub">sent over the wire</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="enc-footer">
+        The attacker intercepts only <span>n = 3233</span>, <span>e = 17</span>, and <span>c = 2790</span>.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#enc-header", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.1);
+    tl.fromTo("#enc-pub-card", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.35);
+    tl.fromTo("#enc-priv-card", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.6);
+
+    tl.fromTo("#enc-msg", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 1.25);
+    tl.fromTo("#enc-arr1", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 1.65);
+    tl.fromTo("#enc-calc", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 1.8);
+    tl.fromTo("#enc-arr2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, 2.25);
+    tl.fromTo("#enc-cipher", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 2.4);
+
+    tl.fromTo("#enc-footer", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.2);
+
+    // Subtle fade exit before attack scene
+    tl.fromTo("#enc-stage", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 5.65);
+
+    window.__timelines["encrypt"] = tl;
+  </script>
+</template>

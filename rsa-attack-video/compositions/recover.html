@@ -1,0 +1,237 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      padding: 84px 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: "Inter", sans-serif;
+    }
+
+    .scene-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding-bottom: 22px;
+      opacity: 0;
+    }
+
+    .scene-step {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .step-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .scene-title {
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f1f5f9;
+    }
+
+    .scene-source {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      color: #94a3b8;
+    }
+
+    #rec-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 34px;
+    }
+
+    #rec-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .rec-card {
+      padding: 28px 32px;
+      border-radius: 18px;
+      background: rgba(15, 22, 35, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      opacity: 0;
+    }
+
+    .rec-card.highlight {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.08);
+    }
+
+    .rec-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+
+    .rec-card.highlight .rec-kicker {
+      color: #34d399;
+    }
+
+    .rec-eq {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #f1f5f9;
+      line-height: 1.3;
+    }
+
+    .rec-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 17px;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+
+    #rec-reveal {
+      padding: 44px 64px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.14) 0%, rgba(15, 22, 35, 0.92) 100%);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      display: grid;
+      grid-template-columns: 1fr 120px 1fr;
+      align-items: center;
+      gap: 24px;
+      opacity: 0;
+    }
+
+    .rev-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .rev-col.center {
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 46px;
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .rev-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 16px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .rev-val {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 72px;
+      font-weight: 700;
+      color: #f59e0b;
+      line-height: 1;
+    }
+
+    .rev-val.decrypted {
+      color: #34d399;
+    }
+
+    .rev-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    #rec-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #34d399;
+      text-align: center;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="recover" data-width="1920" data-height="1080">
+    <div id="rec-stage" class="clip" data-start="0" data-duration="6" data-track-index="0" style="width:100%;height:100%;display:flex;flex-direction:column;justify-content:space-between;">
+      <div id="rec-header" class="scene-header">
+        <div class="scene-step">
+          <div class="step-badge">STEP 03 · DECIPHER</div>
+          <div class="scene-title">Rebuilding the Private Key</div>
+        </div>
+        <div class="scene-source">RsaAttack.recoverPrivateKey(publicKey, 53, 61)</div>
+      </div>
+
+      <div id="rec-body">
+        <div id="rec-steps">
+          <div id="rec-step-1" class="rec-card">
+            <div class="rec-kicker" style="text-transform:none;">1 · CARMICHAEL λ(n)</div>
+            <div class="rec-eq">lcm(53−1, 61−1) = 780</div>
+            <div class="rec-sub">from the factored primes</div>
+          </div>
+          <div id="rec-step-2" class="rec-card highlight">
+            <div class="rec-kicker">2 · Private Exponent d</div>
+            <div class="rec-eq">17⁻¹ mod 780 = 413</div>
+            <div class="rec-sub">exact match with owner's key</div>
+          </div>
+          <div id="rec-step-3" class="rec-card">
+            <div class="rec-kicker">3 · Decrypt Ciphertext</div>
+            <div class="rec-eq">2790⁴¹³ mod 3233</div>
+            <div class="rec-sub">Rsa.decrypt(c, privateKey)</div>
+          </div>
+        </div>
+
+        <div id="rec-reveal">
+          <div class="rev-col">
+            <div class="rev-label">Intercepted Ciphertext</div>
+            <div class="rev-val">2790</div>
+            <div class="rev-sub">looked unreadable</div>
+          </div>
+          <div class="rev-col center">→</div>
+          <div class="rev-col">
+            <div class="rev-label">Recovered Plaintext</div>
+            <div class="rev-val decrypted">65  ('A')</div>
+            <div class="rev-sub">original message decrypted without permission</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="rec-badge">✓  CROSS-CHECK PASSED · m = 65 MATCHES ORIGINAL PLAINTEXT</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#rec-header", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.08);
+    tl.fromTo("#rec-step-1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.35);
+    tl.fromTo("#rec-step-2", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.85);
+    tl.fromTo("#rec-step-3", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 1.35);
+
+    tl.fromTo("#rec-reveal", { opacity: 0, scale: 0.96, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: "expo.out" }, 1.95);
+    tl.fromTo("#rec-badge", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 2.75);
+
+    tl.fromTo("#rec-stage", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 5.65);
+
+    window.__timelines["recover"] = tl;
+  </script>
+</template>
